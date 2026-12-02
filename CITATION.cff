@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+title: "OEIS A000224 in Lean 4: solved cases of Ordowski's conjecture on the number of squares mod n"
+type: software
+authors:
+  - name: "liuhua"
+license: Apache-2.0
+repository-code: "https://github.com/liuhua3251/oeis-a000224-ordowski"
+keywords:
+  - Lean 4
+  - Mathlib
+  - OEIS
+  - number of squares modulo n
+  - quadratic residues
+  - Ordowski's conjecture
+  - kernel computation
+  - formal verification

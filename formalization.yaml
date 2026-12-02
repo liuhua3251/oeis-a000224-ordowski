@@ -1,0 +1,229 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A000224: solved cases of Ordowski's conjecture on the number of squares mod n"
+  description: >-
+    A complete Lean 4 / Mathlib proof of seven statements about a(n), the number of squares modulo
+    n (OEIS A000224), recorded in google-deepmind/formal-conjectures. Three are closed forms:
+    a(p) = (p + 1) / 2 and a(p^k) = ⌊p^(k+1) / (2p + 2)⌋ + 1 for an odd prime p, and
+    a(2^k) = ⌊2^k / 6⌋ + 2 for k ≥ 1. Four are solved cases of Ordowski's conjecture that, for
+    n > 1, n² ≡ 1 (mod a(n)(a(n) − 1)) if and only if n is an odd prime: the forward implication
+    for odd primes, and the equivalence for even n, for prime powers and for products of two
+    distinct primes. The closed forms come from counting the squares modulo p^m that are prime to
+    p through the kernel of squaring on the unit group (whose elements are ±1, and also
+    ±(1 + 2^(m−1)) when p = 2), together with the recursion that the squares divisible by p are p²
+    times the squares modulo p^(m−2). Multiplicativity follows from the Chinese remainder theorem.
+    For an odd prime power p^k with k ≥ 2 the congruence fails: for even k because p divides
+    a(p^k) − 1, and for odd k because a(p^k) − 1 then divides both p^(k+1) − 1 and p^(2k) − 1,
+    hence p² − 1, although it is larger. For n = pq with odd primes p = 2u − 1 < q = 2v − 1,
+    a(n) = uv, and a size argument leaves u < 32 and v dividing 4u(u − 1); the remaining 1860
+    candidates, enumerated by the cofactor 4u(u − 1)/v < 4(u − 1), are checked by decide +kernel.
+  authors:
+    - "liuhua (GitHub: liuhua3251)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "liuhua (GitHub: liuhua3251)"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A07", "11A15", "11A41"]
+
+sources:
+  - title: "OEIS/224 (Ordowski's conjecture): proved cases and a search for squarefree n"
+    authors:
+      - "liuhua"
+    id: "https://github.com/google-deepmind/formal-conjectures/issues/8766"
+    type: "GitHub issue"
+    location: "https://github.com/google-deepmind/formal-conjectures/issues/8766"
+    relationship: "adapts"
+    note: >-
+      Records elementary proofs of the cases formalized here (even n, prime powers, products of
+      two distinct odd primes). The Lean proofs follow the issue for even n, for even exponents and
+      for the reduction R = −16As + 24A + 4s² − 4s in the case n = pq. They differ in two places:
+      for odd exponents k ≥ 3 the formalization shows that a(p^k) − 1 divides p² − 1, which needs
+      no exceptional cases, and the finite part of the case n = pq is reorganized as u < 32 with
+      the cofactor enumeration described in project.description.
+    license: "unknown"
+    author_endorsement: "participated"
+  - title: "A000224: Number of squares mod n"
+    contributors:
+      - name: "Thomas Ordowski"
+        role: "proposer of the conjecture (comment of Apr 13 2025)"
+      - name: "David W. Wilson"
+        role: "author of the formula for a(p^e) (Aug 01 2001)"
+    id: "https://oeis.org/A000224"
+    type: "web page"
+    location: "The On-Line Encyclopedia of Integer Sequences, https://oeis.org/A000224"
+    relationship: "background"
+    note: >-
+      States Ordowski's conjecture and the closed forms a(p^e) = ⌊p^(e+1)/(2p + 2)⌋ + 1 for odd p
+      and a(2^e) = ⌊2^e/6⌋ + 2, which are proved here as a_prime_pow and a_two_pow (the latter for
+      e ≥ 1). The entry also reports that the conjecture holds up to n = 10^8.
+    license: "OEIS End-User License Agreement"
+    author_endorsement: "not-contacted"
+  - title: "Counting Squares in Z_n"
+    authors:
+      - "Walter D. Stangl"
+    type: "article"
+    location: "Math. Mag. 69 (1996), 285–289"
+    relationship: "background"
+    note: >-
+      A standard account of the number of squares modulo n, cited on the OEIS page. It was not
+      consulted; the Lean proofs of the closed forms were written independently.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/77fb06af3eb469516ed713f80bc559ffa86dbd49/FormalConjectures/OEIS/224.lean"
+    relationship: "builds-on"
+    note: >-
+      The definition a is copied verbatim from this file (upstream main, commit 77fb06af). The
+      seven advertised theorems, with their docstrings, are copied verbatim from the version of
+      the file on branch oeis-224 of liuhua3251/formal-conjectures (commit 7b1b25391ec51cedec964998723982a320447831), which
+      records them with sorry alongside issue #8766. A local check recompiles this library
+      inside formal-conjectures (Lean and Mathlib v4.33.1) and proves type_of% of all seven
+      upstream declarations.
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/8773"
+    relationship: "independent"
+    note: >-
+      An open formal-conjectures pull request (opened 2026-11-30, after issue #8766). It proves in
+      Lean the forward implication for odd primes, the failure of the congruence for even n,
+      multiplicativity and 2a(p) = p + 1, and states with sorry, linking an informal proof and an
+      exact-arithmetic verifier, Ordowski's conjecture for n with at most two distinct prime
+      factors (which contains the prime-power and two-prime cases proved here) and a finiteness
+      statement. It was found by the prior-work search and was not used.
+  - id: "https://github.com/lefttosolve2/open-math-agents/tree/8c99acb962903b673d09893bdbe4f1ca27a85770"
+    relationship: "independent"
+    note: >-
+      The open-math-agents aggregator contains sorry-free Lean proofs, organized as a reduction
+      tree for OeisA224.conjecture (reductions/OeisA224.conjecture.R1*.lean and
+      proofs/OeisA224.conjecture.R1*.lean, credited to @BetAdmin237 and @HudZah, committed from
+      2026-11-26 on), of the forward implication, the even case, odd prime powers, products of
+      two distinct odd primes and products p^e q^f, with further reductions for three or more
+      prime factors. They are not registered on Palomar. They were found by the prior-work search
+      and were not used.
+
+status:
+  scope: >-
+    Proves the seven declarations of Challenge.lean exactly as recorded in formal-conjectures:
+    a_prime, a_prime_pow, a_two_pow and the variants odd_prime, even, prime_pow and
+    prime_mul_prime of OeisA224.conjecture, without sorry, native_decide or custom axioms. The
+    finite part of prime_mul_prime is a kernel computation (decide +kernel) over 1860 pairs. The
+    conjecture itself (OeisA224.conjecture, research open) is not proved: odd n with three or
+    more distinct prime factors and n = p^e q^f with e + f ≥ 3 are not covered.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "OeisA224.conjecture.variants.prime_mul_prime"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OeisA224.conjecture.variants.prime_pow"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OeisA224.a_prime_pow"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OeisA224.a_two_pow"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code (Anthropic) as a coding agent in local Lean 4 / Mathlib projects, compiling with
+        lake and lean one process at a time on an 8 GB machine, under the direction of the
+        maintainer, who chose the problem, set the environment and safety constraints, and reviewed
+        the result. The proofs were first written inside formal-conjectures (Lean v4.33.1) and then
+        moved to this repository (Lean v4.36.0), scaffolded and checked with palomar-kit (init,
+        check --full, typeof).
+      cost:
+        wall_time: "parts of working sessions on 2026-11-30 and 2026-12-02"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac with 8 GB of memory"
+      prompting_notes: >-
+        The elementary arguments recorded in issue #8766 and the Lean development were produced in
+        Claude Code sessions directed by the maintainer. For this repository the maintainer asked
+        for the statements to be kept verbatim from formal-conjectures, for the library to compile
+        without warnings on both Lean versions, and for a three-kernel timing of the finite search
+        before any change. The agent measured the original search (all 2 ≤ u < 32, u < v < 961)
+        with each kernel and replaced it by the cofactor enumeration, which is faster in all three.
+  spend_usd: "subscription-based"
+  notes: >-
+    AI-assisted formalization under human direction. Checked with lake --wfail build, #print
+    axioms, a pp.all comparison of the Challenge and Solution declarations, lake comparator with the
+    Lean, NanoDa and con-ron kernels, and a type_of% transfer to formal-conjectures (Lean v4.33.1).
+
+fidelity:
+  divergences: >-
+    None known. The definition and the seven theorem statements match FormalConjectures/OEIS/224.lean
+    of formal-conjectures verbatim in namespace, names, types and docstrings (definition from
+    upstream main, commit 77fb06af; theorem statements from branch oeis-224, commit
+    7b1b2539); only the formal-conjectures attributes (category and AMS tags) are
+    omitted.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Self-assessed. The statements were compared with FormalConjectures/OEIS/224.lean and the
+    closed forms with the OEIS entry, and the proofs were checked mechanically as described above.
+    No independent human referee has reviewed the formalization.
+
+alignment:
+  namespace: "OeisA224"
+  statements:
+    - source: "OEIS A000224 (classical); formal-conjectures OEIS/224.lean"
+      lean: "OeisA224.a_prime"
+      module: "Solution"
+      status: "proved"
+      note: "For an odd prime p, a(p) = (p + 1) / 2."
+    - source: "OEIS A000224, formula of David W. Wilson; formal-conjectures OEIS/224.lean"
+      lean: "OeisA224.a_prime_pow"
+      module: "Solution"
+      status: "proved"
+      note: "For an odd prime p and every k, a(p^k) = p^(k+1) / (2p + 2) + 1 (natural-number division)."
+    - source: "OEIS A000224, formula of David W. Wilson; formal-conjectures OEIS/224.lean"
+      lean: "OeisA224.a_two_pow"
+      module: "Solution"
+      status: "proved"
+      note: "For k ≠ 0, a(2^k) = 2^k / 6 + 2 (natural-number division); the formula fails at k = 0."
+    - source: "Ordowski's conjecture (OEIS A000224), forward implication; formal-conjectures OEIS/224.lean"
+      lean: "OeisA224.conjecture.variants.odd_prime"
+      module: "Solution"
+      status: "proved"
+      note: "For an odd prime p, p^2 ≡ 1 [MOD a p * (a p - 1)]."
+    - source: "Ordowski's conjecture (OEIS A000224), issue #8766; formal-conjectures OEIS/224.lean"
+      lean: "OeisA224.conjecture.variants.even"
+      module: "Solution"
+      status: "proved"
+      note: "The equivalence of the conjecture for every even n (both sides are false)."
+    - source: "Ordowski's conjecture (OEIS A000224), issue #8766; formal-conjectures OEIS/224.lean"
+      lean: "OeisA224.conjecture.variants.prime_pow"
+      module: "Solution"
+      status: "proved"
+      note: "The equivalence of the conjecture for n = p^k with p prime and k ≥ 1."
+    - source: "Ordowski's conjecture (OEIS A000224), issue #8766; formal-conjectures OEIS/224.lean"
+      lean: "OeisA224.conjecture.variants.prime_mul_prime"
+      module: "Solution"
+      status: "proved"
+      note: "The equivalence of the conjecture for n = pq with p ≠ q primes."
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib, in particular ZMod.chineseRemainder, Subgroup.card_mul_index,
+  Subgroup.index_ker and ZMod.card_units_eq_totient. The statements are taken from Google DeepMind's
+  formal-conjectures repository (Apache-2.0), and the repository layout and CI scripts follow the
+  Palomar Registry template (Apache-2.0).

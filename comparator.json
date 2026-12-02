@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OeisA224.a_prime",
+    "OeisA224.a_prime_pow",
+    "OeisA224.a_two_pow",
+    "OeisA224.conjecture.variants.odd_prime",
+    "OeisA224.conjecture.variants.even",
+    "OeisA224.conjecture.variants.prime_pow",
+    "OeisA224.conjecture.variants.prime_mul_prime"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
