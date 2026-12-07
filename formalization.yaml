@@ -12,8 +12,9 @@ project:
     for odd primes, and the equivalence for even n, for prime powers and for products of two
     distinct primes. The closed forms come from counting the squares modulo p^m that are prime to
     p through the kernel of squaring on the unit group (whose elements are ±1, and also
-    ±(1 + 2^(m−1)) when p = 2), together with the recursion that the squares divisible by p are p²
-    times the squares modulo p^(m−2). Multiplicativity follows from the Chinese remainder theorem.
+    ±(1 + 2^(m−1)) when p = 2 and m ≥ 3), together with the recursion that the squares divisible
+    by p are p² times the squares modulo p^(m−2), valid for m ≥ 2; smaller exponents are handled
+    separately. Multiplicativity follows from the Chinese remainder theorem.
     For an odd prime power p^k with k ≥ 2 the congruence fails: for even k because p divides
     a(p^k) − 1, and for odd k because a(p^k) − 1 then divides both p^(k+1) − 1 and p^(2k) − 1,
     hence p² − 1, although it is larger. For n = pq with odd primes p = 2u − 1 < q = 2v − 1,
@@ -55,11 +56,11 @@ sources:
     id: "https://oeis.org/A000224"
     type: "web page"
     location: "The On-Line Encyclopedia of Integer Sequences, https://oeis.org/A000224"
-    relationship: "background"
+    relationship: "formalizes"
     note: >-
-      States Ordowski's conjecture and the closed forms a(p^e) = ⌊p^(e+1)/(2p + 2)⌋ + 1 for odd p
-      and a(2^e) = ⌊2^e/6⌋ + 2, which are proved here as a_prime_pow and a_two_pow (the latter for
-      e ≥ 1). The entry also reports that the conjecture holds up to n = 10^8.
+      Supplies the two prime-power formulas a(p^e) = ⌊p^(e+1)/(2p + 2)⌋ + 1 for odd p and
+      a(2^e) = ⌊2^e/6⌋ + 2, which are proved here as a_prime_pow and a_two_pow (the latter for
+      e ≥ 1), and also records Ordowski's conjecture (the entry reports it holds up to n = 10^8).
     license: "OEIS End-User License Agreement"
     author_endorsement: "not-contacted"
   - title: "Counting Squares in Z_n"

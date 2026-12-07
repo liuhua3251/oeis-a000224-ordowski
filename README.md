@@ -46,8 +46,11 @@ remainder theorem (`SquaresMod.a_mul`, via `ZMod.chineseRemainder`).
 
 * those prime to `p`: the image of squaring on the unit group, counted with
   `|ker| · |image| = φ(p^m)`. The kernel consists of the square roots of `1`, which are `±1` for
-  odd `p` and `±1, ±(1 + 2^(m−1))` modulo `2^m`, `m ≥ 3`;
-* those divisible by `p`: exactly `p²` times the squares modulo `p^(m−2)`.
+  odd `p` and `±1, ±(1 + 2^(m−1))` modulo `2^m`, for `m ≥ 3`;
+* those divisible by `p`: exactly `p²` times the squares modulo `p^(m−2)`, for `m ≥ 2`.
+
+Smaller exponents (`m < 2` in the reduction, `m < 3` for the four roots) are handled separately
+in the Lean proof.
 
 This gives `2a(p) = p + 1`, the recursion `2a(p^(k+2)) = 2a(p^k) + p^(k+1)(p − 1)` and, by
 two-step induction, `2(p + 1)a(p^k) = p^(k+1) + (p + 2 or 2p + 1)` according to the parity of `k`,
@@ -58,9 +61,11 @@ hence `a_prime_pow`; similarly `a(2^(m+3)) = a(2^(m+1)) + 2^m` gives `a_two_pow`
 * *Odd primes*: `a(p)(a(p) − 1) = (p² − 1)/4` divides `p² − 1`.
 * *Even `n`*: `n²` is even and so is `a(n)(a(n) − 1)`, so the congruence fails, and `n` is not
   an odd prime.
-* *Prime powers `p^k`, `k ≥ 2`*: for even `k`, `p` divides `a(p^k) − 1`, which divides
+* *Prime powers `p^k`, odd `p`, `k ≥ 2`*: for even `k`, `p` divides `a(p^k) − 1`, which divides
   `p^(2k) − 1`, impossible since `p ∣ p^(2k)`; for odd `k`, `B = a(p^k) − 1` divides `p^(k+1) − 1` (closed form) and
-  `p^(2k) − 1`, hence `p² − 1`, but `B > p² − 1` once `k ≥ 3`.
+  `p^(2k) − 1`, hence `p² − 1`, but `B > p² − 1` once `k ≥ 3`. The Lean proof splits this case
+  into separate branches: the even case is used for `p = 2`, and the odd-prime result covers
+  `k = 1` with `p` odd.
 * *Products `pq`* of odd primes `p = 2u − 1 < q = 2v − 1`, where `a(pq) = uv`: modulo
   `uv(uv − 1)`, `(pq)² − 1 ≡ R = 24uv − 16uv(u + v) + 4(u + v)² − 4(u + v)`. If
   `16(u + v) ≤ uv + 22`, then `0 < −R < uv(uv − 1)`, which is impossible. Otherwise `u < 32`, and
@@ -184,8 +189,8 @@ google-deepmind/formal-conjectures (Apache-2.0).
 证明思路：
 
 1. **计数与乘性**（`Basic.lean`）：a(n) 等于 `ZMod n` 中平方元的个数；由中国剩余定理得乘性。
-2. **素数幂**（`PrimePow.lean`）：模 p^m 的平方分成与 p 互素的部分（单位群上平方映射的像，用“核 × 像 = φ(p^m)”计数，核是 1 的平方根：奇素数时为 ±1，模 2^m 时为 ±1、±(1+2^(m−1))）和被 p 整除的部分（恰为模 p^(m−2) 的平方乘以 p²），由此递推得到闭式公式。
-3. **Ordowski 猜想**（`Ordowski.lean`）：奇素数时 a(p)(a(p)−1) = (p²−1)/4；偶数时两边都不成立；素数幂 k 为偶数时 p 整除 a(p^k)−1，k 为奇数时 a(p^k)−1 同时整除 p^(k+1)−1 和 p^(2k)−1，从而整除 p²−1，但它比 p²−1 大；pq 情形先用大小估计排除 16(u+v) ≤ uv+22，剩下 u < 32 且 v ∣ 4u(u−1)，按余因子 w = 4u(u−1)/v < 4(u−1) 枚举，共 1860 对，由 `decide +kernel` 在内核中检验。
+2. **素数幂**（`PrimePow.lean`）：模 p^m 的平方分成与 p 互素的部分（单位群上平方映射的像，用“核 × 像 = φ(p^m)”计数，核是 1 的平方根：奇素数时为 ±1；p = 2 且 m ≥ 3 时为 ±1、±(1+2^(m−1))）和被 p 整除的部分（m ≥ 2 时恰为模 p^(m−2) 的平方乘以 p²），由此递推得到闭式公式；更小的指数在 Lean 证明中单独处理。
+3. **Ordowski 猜想**（`Ordowski.lean`）：奇素数时 a(p)(a(p)−1) = (p²−1)/4；偶数时两边都不成立；对奇素数 p 且 k ≥ 2 的素数幂，k 为偶数时 p 整除 a(p^k)−1，k 为奇数时 a(p^k)−1 同时整除 p^(k+1)−1 和 p^(2k)−1，从而整除 p²−1，但它比 p²−1 大；Lean 证明对此分设分支：p = 2 用偶数情形，p 为奇数且 k = 1 用奇素数结果；pq 情形先用大小估计排除 16(u+v) ≤ uv+22，剩下 u < 32 且 v ∣ 4u(u−1)，按余因子 w = 4u(u−1)/v < 4(u−1) 枚举，共 1860 对，由 `decide +kernel` 在内核中检验。
 
 **三内核耗时**：最初的写法是对 u < 32、v < 961 共 30752 对暴力检验。单独测试时，con-ron 下的 comparator 用了 25.7 秒，还在可接受范围，但改成按余因子枚举后只剩 1860 对，三个内核都更快（Lean 12.4 秒、加 NanoDa 12.9 秒、加 con-ron 17.6 秒，其中约 12 秒是导出开销），证明也省掉了两段上界推导。完整 Solution 的一次 comparator 约 45–50 秒，峰值内存约 1.5 GB。
 
