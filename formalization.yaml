@@ -5,7 +5,10 @@ project:
   name: "OEIS A000224: solved cases of Ordowski's conjecture on the number of squares mod n"
   description: >-
     A complete Lean 4 / Mathlib proof of seven statements about a(n), the number of squares modulo
-    n (OEIS A000224), recorded in google-deepmind/formal-conjectures. Three are closed forms:
+    n (OEIS A000224): the counting definition a(n) and the general conjecture come from
+    google-deepmind/formal-conjectures, and the seven compared theorem statements are recorded in
+    liuhua3251/formal-conjectures at commit 7b1b25391ec51cedec964998723982a320447831. Three are
+    closed forms:
     a(p) = (p + 1) / 2 and a(p^k) = ⌊p^(k+1) / (2p + 2)⌋ + 1 for an odd prime p, and
     a(2^k) = ⌊2^k / 6⌋ + 2 for k ≥ 1. Four are solved cases of Ordowski's conjecture that, for
     n > 1, n² ≡ 1 (mod a(n)(a(n) − 1)) if and only if n is an odd prime: the forward implication
